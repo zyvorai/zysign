@@ -9,6 +9,8 @@
 
 </div>
 
+<p align="center"><b>Plug in the DSC token and sign. Nothing leaves your Mac.</b></p>
+
 ZySign signs MCA21 V3 eForms on your Mac with a USB DSC token, replacing the eMudhra emBridge daemon. Signing is local: PINs stay on your machine and documents are not uploaded. The source code is private; this repository holds the documentation and release downloads.
 
 ## Quickstart
@@ -23,13 +25,59 @@ You need macOS 13 or later (Apple silicon or Intel) and a USB DSC token with its
 
 ## What you get
 
-| Part | What it does |
-|---|---|
-| **ZySign app** | Signs PDFs directly, no browser needed. |
-| **ZySign Bridge** | Background service that lets the MCA portal sign through your browser. It listens on `https://localhost.emudhra.com:26769`, the address the portal expects. |
-| **PIN handling** | Never stored or logged, discarded after signing, and encrypted (AES-256-CBC) over localhost HTTPS. |
-| **Private key** | Stays on the token; signing is delegated through PKCS#11 `C_Sign`. |
-| **Documents** | Never sent off the device. |
+<table>
+<tr>
+<td width="33%" valign="top">
+
+**ZySign app**
+
+Signs PDFs directly, no browser needed.
+
+</td>
+<td width="33%" valign="top">
+
+**ZySign Bridge**
+
+Background service that lets the MCA portal sign through your browser. It listens on `https://localhost.emudhra.com:26769`, the address the portal expects.
+
+</td>
+<td width="33%" valign="top">
+
+**PIN handling**
+
+Never stored or logged, discarded after signing, and encrypted (AES-256-CBC) over localhost HTTPS.
+
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+
+**Private key**
+
+Stays on the token; signing is delegated through PKCS#11 `C_Sign`.
+
+</td>
+<td width="33%" valign="top">
+
+**Documents**
+
+Never sent off the device.
+
+</td>
+<td width="33%"></td>
+</tr>
+</table>
+
+## How it works
+
+```mermaid
+flowchart LR
+  F[PDF] --> A[ZySign app]
+  B["MCA portal<br/>in your browser"] --> R["ZySign Bridge<br/>localhost.emudhra.com:26769"]
+  A --> K["PKCS#11 driver"]
+  R --> K
+  K --> T["USB DSC token<br/>private key stays here"]
+```
 
 ## Licence
 
