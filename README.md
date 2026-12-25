@@ -1,9 +1,6 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/social/zysign-banner-dark.png">
-  <img src="docs/social/zysign-banner-light.png" width="840" alt="ZySign: sign MCA eForms from your Mac.">
-</picture>
+<img src="docs/assets/hero.svg" width="100%" alt="ZySign: sign MCA eForms from your Mac.">
 
 [![Release](https://img.shields.io/github/v/release/zyvorai/zysign?label=release&color=0071e3)](https://github.com/zyvorai/zysign/releases)
 [![License: Zyvor Production Licence v2.0](https://img.shields.io/badge/license-Zyvor_Production_Licence_v2.0-0071e3)](LICENSE)
